@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Павел и Ксения — приглашение на свадьбу</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf6e9;--navy:#101c3d;--gold:#c9a14e;--light:#f0d999;--foil:linear-gradient(110deg,#9a7428,#f7e3a0 30%,#c29840 50%,#fbeebb 70%,#9a7428)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--navy);font:21px/1.6 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.25}
+h1{font-size:clamp(62px,15vw,120px)}
+h1 span{display:block}
+h1 small{display:block;font-size:.45em}
+h2{font-size:clamp(46px,10vw,70px);margin-bottom:8px}
+.gold,h2{background:var(--foil);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding-inline:10px}
+@keyframes shine{to{background-position:200%}}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:8px auto 30px;font-size:28px}
+.orn::before,.orn::after{content:"";width:90px;height:2px;background:var(--foil)}
+section{padding:100px 22px;border-top:6px solid;border-image:var(--foil) 1}
+section>*{max-width:700px;margin-inline:auto}
+.dark{background:radial-gradient(circle at 50% 0,#24376b,var(--navy) 70%);color:var(--ivory)}
+
+.hero{min-height:100vh;display:flex;padding:18px;background:radial-gradient(circle at 50% 30%,#24376b,var(--navy) 75%);color:var(--ivory)}
+.frame{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:50px 16px;border:5px solid;border-image:var(--foil) 1;outline:1px solid var(--gold);outline-offset:6px}
+.mono{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font:50px "Great Vibes",cursive;color:var(--navy);background:var(--foil);box-shadow:0 0 0 6px var(--navy),0 0 0 8px var(--gold)}
+.dates{font-size:36px;border-block:2px solid var(--gold);padding:6px 24px;color:var(--light)}
+.down{color:var(--light);text-decoration:none;font-style:italic}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:430px;gap:10px 4px;padding:28px 14px;background:#fff;border:6px solid;border-image:var(--foil) 1;box-shadow:0 20px 50px #9a742833}
+.cal span{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.cal .head{color:var(--gold);font-weight:600}
+.cal .zags{border-radius:50%;background:var(--foil);font-weight:600}
+.cal .zags::before,.cal .zags::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border:3px solid #a67c2c;border-radius:50%}
+.cal .zags::before{left:calc(50% - 15px)}
+.cal .zags::after{left:calc(50% - 3px)}
+.cal .party{border-radius:50%;background:var(--navy);color:var(--light);box-shadow:0 0 0 3px var(--gold);font-weight:600}
+.cal .party::after{content:"♥";position:absolute;top:-17px;color:var(--gold);font-size:19px}
+.events{margin-top:40px}
+.events p{margin-top:24px;padding:22px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px}
+.events b{display:block;font-size:30px;font-weight:600;color:#9a7428}
+
+.count{display:flex;justify-content:center;gap:clamp(8px,3vw,22px)}
+.count p{width:110px;aspect-ratio:1;border:3px double var(--gold);border-radius:50%;display:flex;flex-direction:column;justify-content:center;font-size:17px}
+.count b{font-size:clamp(26px,8vw,44px);font-weight:500;line-height:1;color:var(--light);font-variant-numeric:tabular-nums}
+
+.people{display:flex;justify-content:center;gap:14px;margin-top:30px}
+.people figure{flex:1;max-width:300px;padding:8px;background:#fff;border:2px solid var(--gold)}
+.shot{position:relative;aspect-ratio:3/4;display:grid;place-items:center;padding:10px;background:var(--ivory);font-size:17px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.colors{display:flex;justify-content:center;gap:16px;margin-top:30px}
+.colors button{width:58px;height:58px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold);cursor:pointer;transition:transform .2s}
+.colors button[aria-pressed="true"]{transform:scale(1.2);box-shadow:0 0 0 4px var(--gold)}
+#colorName{margin-top:18px;font-weight:600}
+
+form{display:flex;flex-direction:column;gap:14px;max-width:420px;margin-top:26px}
+.field{display:flex;flex-direction:column;gap:6px}
+input[type="number"],textarea,.btn{font:600 20px "Cormorant Garamond",Georgia,serif;padding:15px 24px;border:2px solid var(--gold);border-radius:6px;width:100%}
+input[type="number"],textarea{background:var(--ivory);color:var(--navy);text-align:center}
+textarea{resize:vertical}
+input:disabled{opacity:.4}
+.choice{display:block;cursor:pointer}
+.choice input{position:absolute;opacity:0}
+.choice span{display:block;padding:14px;border:2px solid var(--gold);border-radius:6px;transition:.25s}
+.choice input:checked+span{background:var(--foil);color:var(--navy);font-weight:600}
+.choice input:focus-visible+span{outline:3px solid #fff}
+.btn{background:var(--foil);color:var(--navy);cursor:pointer}
+iframe{width:100%;height:380px;border:4px solid var(--gold);margin-top:24px}
+
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(circle,#2c427c,#0a1229);color:var(--navy);transition:opacity 1.2s,visibility 1.2s}
+#intro.gone{opacity:0;visibility:hidden}
+.env,.card{position:absolute;left:50%;top:50%}
+.env{width:330px;height:220px;margin:-110px 0 0 -165px;animation:arrive 1.6s ease both;transition:opacity 1s,translate 1s}
+.back{z-index:1;background:#8c6a24}
+.front{z-index:3;background:var(--foil);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.flap{z-index:4}
+.flap i{position:absolute;inset:0;background:linear-gradient(160deg,#fbeebb,#b48a34);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s}
+#seal{position:absolute;left:127px;top:94px;width:76px;height:76px;border-radius:50%;border:4px double var(--light);background:radial-gradient(circle at 35% 30%,#2c427c,#0a1229);color:var(--light);font:30px "Great Vibes",cursive;cursor:pointer;animation:pulse 2s infinite}
+.hint{position:absolute;top:calc(50% + 145px);width:100%;color:var(--light);font-style:italic}
+.card{z-index:2;width:min(340px,90vw);height:min(480px,92vh);padding:14px;background:var(--foil);box-shadow:0 30px 80px #0009;opacity:0;transform:translate(-50%,-50%) scale(.36);transition:transform 1.4s cubic-bezier(.3,.7,.2,1),opacity .4s}
+.inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;background:var(--ivory);outline:1px solid var(--gold);outline-offset:-10px}
+.inner i{position:absolute;font-style:normal;color:var(--gold);font-size:28px;line-height:1}
+.inner i:nth-of-type(1){top:16px;left:16px}
+.inner i:nth-of-type(2){top:16px;right:16px}
+.inner i:nth-of-type(3){bottom:16px;left:16px}
+.inner i:nth-of-type(4){bottom:16px;right:16px}
+.card .script{font-size:48px;color:#9a7428}
+.open .flap i{transform:rotateX(180deg)}
+.open .flap{z-index:1}
+.open #seal,.open .hint{opacity:0;pointer-events:none;animation:none}
+.open .card{opacity:1}
+.rise .card{transform:translate(-50%,-90%) scale(.4)}
+.done .card{z-index:5;transform:translate(-50%,-50%) scale(1)}
+.done .env{opacity:0;translate:0 220px}
+.spark{position:fixed;top:-20px;z-index:101;color:var(--light);pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes arrive{from{opacity:0;transform:translateY(90px) rotate(-6deg) scale(.8)}}
+@keyframes pulse{50%{box-shadow:0 0 0 16px #f0d99933}}
+@media (prefers-reduced-motion:reduce){.spark{display:none}html{scroll-behavior:auto}.gold,h2{animation:none}}
+</style>
+</head>
+<body class="lock">
+
+<div id="intro">
+  <div class="env back"></div>
+  <div class="card">
+    <div class="inner">
+      <i>❖</i><i>❖</i><i>❖</i><i>❖</i>
+      <p>Приглашение на свадьбу</p>
+      <p class="script">Павел<br>и<br>Ксения</p>
+      <p>7 и 10 июля 2027 года</p>
+    </div>
+  </div>
+  <div class="env front"></div>
+  <div class="env flap"><i></i><button id="seal" aria-label="Открыть конверт">П·К</button></div>
+  <p class="hint">Нажмите на печать</p>
+</div>
+
+<header class="hero">
+  <div class="frame">
+    <div class="mono">П·К</div>
+    <h1><span class="gold">Павел</span><small class="gold">и</small><span class="gold">Ксения</span></h1>
+    <p>приглашают вас на торжество по случаю своего бракосочетания</p>
+    <p class="dates">7 и 10 июля 2027</p>
+    <a class="down" href="#invite">Листайте вниз</a>
+  </div>
+</header>
+
+<section id="invite">
+  <h2>Дорогие гости!</h2>
+  <div class="orn">❦</div>
+  <p>В нашей жизни наступает особенный день: мы становимся семьёй. Для нас будет большой радостью и честью разделить его с вами.</p>
+</section>
+
+<section>
+  <h2>Июль 2027</h2>
+  <div class="orn">❦</div>
+  <div class="cal" id="month"></div>
+  <div class="events">
+    <p><b>7 июля 2027 года</b>Официальная регистрация брака в ЗАГСе в торжественной обстановке.</p>
+    <p><b>10 июля 2027 года</b>Выездная торжественная свадебная церемония и праздничное торжество по случаю нашего бракосочетания.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <h2>До торжества</h2>
+  <div class="orn">❦</div>
+  <div class="count">
+    <p><b id="d">0</b>дни</p><p><b id="h">0</b>часы</p><p><b id="m">0</b>мин.</p><p><b id="s">0</b>сек.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <h2>Программа дня</h2>
+  <div class="orn">❦</div>
+  <p>Программа будет позже.</p>
+</section>
+
+<section>
+  <h2>Место торжества</h2>
+  <div class="orn">❦</div>
+  <p id="place">Место проведения будет объявлено позже.</p>
+  <div id="map"></div>
+</section>
+
+<section>
+  <h2>Дресс-код</h2>
+  <div class="orn">❦</div>
+  <p>Выберите цвет и посмотрите примеры нарядов.</p>
+  <div class="colors" id="colors"></div>
+  <p id="colorName">Нажмите на кружок с цветом</p>
+  <div class="people">
+    <figure>
+      <div class="shot"><span>Здесь будет фото мужского костюма</span><img id="man" alt="Пример мужского костюма" hidden></div>
+      <figcaption>Для мужчин</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><span>Здесь будет фото женского платья</span><img id="woman" alt="Пример женского платья" hidden></div>
+      <figcaption>Для женщин</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="dark">
+  <h2>Ваш ответ</h2>
+  <div class="orn">❦</div>
+  <p>Просим подтвердить участие до 1 июня 2027 года.</p>
+  <form id="f">
+    <label class="field">Сколько вас будет?
+      <input type="number" id="total" min="1" max="20" required>
+    </label>
+    <label class="field">Ваши имена и фамилии
+      <textarea id="guests" rows="3" required></textarea>
+    </label>
+    <label class="choice"><input type="radio" name="answer" value="С радостью буду" required><span>С радостью буду</span></label>
+    <label class="choice"><input type="radio" name="answer" value="К сожалению, не смогу"><span>К сожалению, не смогу</span></label>
+    <button class="btn">Отправить в WhatsApp</button>
+  </form>
+</section>
+
+<section>
+  <h2>С нетерпением ждём вас!</h2>
+  <div class="orn">❦</div>
+  <p class="script gold" style="font-size:48px">Павел и Ксения</p>
+</section>
+
+<script>
+// ===== МЕНЯЙТЕ ТОЛЬКО ЭТИ СТРОКИ =====
+const PLACE = "";   // название и адрес
+const COORDS = "";  // "широта, долгота"
+const PHONE = "";   // номер WhatsApp только цифрами, с кодом страны
+// ======================================
+
+const $ = id => document.getElementById(id);
+if (PLACE) $("place").textContent = PLACE;
+if (COORDS) {
+  const [lat, lon] = COORDS.split(",").map(x => x.trim());
+  $("map").innerHTML = `<iframe title="Карта" src="https://yandex.ru/map-widget/v1/?ll=${lon},${lat}&z=16&pt=${lon},${lat}"></iframe>`;
+}
+
+// Календарь: 1 июля 2027 года — четверг
+let cells = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x => `<span class="head">${x}</span>`).join("");
+cells += "<span></span>".repeat(3);
+const marks = { 7: "zags", 10: "party" };
+for (let i = 1; i <= 31; i++) cells += `<span class="${marks[i] || ""}">${i}</span>`;
+$("month").innerHTML = cells;
+
+// Дресс-код: номер фото совпадает с номером цвета
+const palette = [["Тёмно-синий","#101c3d"],["Васильковый","#7e96cd"],["Небесный","#b9cbea"],["Золотой","#c9a14e"]];
+let chosen = "";
+function showPhotos(n) {
+  for (const who of ["man", "woman"]) {
+    const img = $(who);
+    img.hidden = true;
+    img.onload = () => img.hidden = false;
+    img.src = `${who}-${n}.jpg`;
+  }
+}
+palette.forEach(([name, color], i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.style.background = color;
+  b.setAttribute("aria-label", name);
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    chosen = name;
+    document.querySelectorAll("#colors button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("colorName").textContent = "Ваш цвет: " + name;
+    showPhotos(i + 1);
+  };
+  $("colors").append(b);
+});
+showPhotos(1);
+
+// Анкета
+$("f").onchange = () => {
+  const no = new FormData($("f")).get("answer") === "К сожалению, не смогу";
+  $("total").disabled = no;
+};
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const answer = new FormData($("f")).get("answer");
+  let text = `${$("guests").value}\nОтвет: ${answer}`;
+  if (!$("total").disabled) {
+    text += `\nНас будет: ${$("total").value}`;
+    if (chosen) text += `\nЦвет наряда: ${chosen}`;
+  }
+  location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+};
+
+// Отсчёт до 10 июля
+const target = new Date(2027, 6, 10);
+function tick() {
+  const t = Math.max(0, Math.floor((target - new Date()) / 1000));
+  $("d").textContent = Math.floor(t / 86400);
+  $("h").textContent = Math.floor(t / 3600) % 24;
+  $("m").textContent = Math.floor(t / 60) % 60;
+  $("s").textContent = t % 60;
+}
+tick();
+setInterval(tick, 1000);
+
+function sparks() {
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement("span");
+    p.className = "spark";
+    p.textContent = "✦";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = 3 + Math.random() * 4 + "s";
+    document.body.append(p);
+    setTimeout(() => p.remove(), 7500);
+  }
+}
+
+const step = (name, ms) => setTimeout(() => $("intro").classList.add(name), ms);
+$("seal").onclick = () => {
+  step("open", 0);
+  step("rise", 900);
+  step("done", 2100);
+  setTimeout(sparks, 2200);
+  step("gone", 5000);
+  setTimeout(() => document.body.classList.remove("lock"), 5000);
+};
+</script>
+</body>
+</html>
